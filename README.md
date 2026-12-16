@@ -1,6 +1,6 @@
 # Neon Memory
 
-Jogo da memória responsivo com três níveis, cronômetro, contagem de moves and recorde local.
+Responsive Neon Memory game with three levels, timer, move counter and local best score.
 
 ## Demo
 
