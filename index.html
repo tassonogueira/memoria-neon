@@ -7,7 +7,7 @@
 const symbols=['★','●','◆','▲','♥','♣','⚡','☾','✿','⬟'];let first=null,lock=false,moves=0,pairs=0,seconds=0,timer=null,total=8;const $=id=>document.getElementById(id);
 function start(){total=+$('level').value;moves=pairs=seconds=0;first=null;lock=false;clearInterval(timer);timer=setInterval(()=>{$('time').textContent=++seconds+'s'},1000);
 const deck=[...symbols.slice(0,total),...symbols.slice(0,total)].sort(()=>Math.random()-.5);$('grid').style.gridTemplateColumns=`repeat(${total>8?5:4},1fr)`;
-$('grid').innerHTML=deck.map(s=>`<button class="card" data-s="${s}" aria-label="Carta virada">${s}</button>`).join('');update();$('msg').textContent='Vire duas cartas.';
+$('grid').innerHTML=deck.map(s=>`<button class="card" data-s="${s}" aria-label="Face-down card">${s}</button>`).join('');update();$('msg').textContent='Flip two cards.';
 document.querySelectorAll('.card').forEach(card=>card.onclick=()=>flip(card))}
 function update(){$('moves').textContent=moves;$('pairs').textContent=pairs+'/'+total;$('time').textContent=seconds+'s'}
 function flip(card){if(lock||card.classList.contains('open')||card.classList.contains('done'))return;card.classList.add('open');
